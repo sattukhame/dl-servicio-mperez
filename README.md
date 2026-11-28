@@ -1,44 +1,30 @@
-# Clasificador de flores — del modelo al servicio 🌷
+# Clasificador de flores
 
-Proyecto de la asignatura **Machine Learning (TIEL26) · INACAP**.
-Autora: Millaray Pérez López
+Proyecto para la evaluación "Del modelo al servicio" de Machine Learning (TIEL26), INACAP.
+Millaray Pérez López
 
-Servicio de inferencia que reconoce el tipo de flor en una foto (margarita, diente de león, rosa, girasol o tulipán), pensado para una florería de la Región de Coquimbo. Requisito del cliente: responder en **menos de 300 ms por petición** en hardware modesto (solo CPU, ≤ 4 GB de RAM).
+La idea es tomar un modelo que reconoce flores en fotos y convertirlo en un servicio que se pueda usar de verdad. El caso es una florería de Coquimbo que quiere clasificar sus fotos en 5 tipos: margarita, diente de león, rosa, girasol y tulipán. El servicio tiene que responder en menos de 300 ms usando solo CPU.
 
-## Estado del proyecto
+## Qué hay por ahora
 
-| Etapa | Estado |
-|---|---|
-| Investigación y plan de acción | ✅ Avance parcial |
-| Modelo baseline (`notebooks/01_baseline.ipynb`) | ✅ Avance parcial |
-| Optimización (TensorFlow Lite + cuantización) | ⏳ Pendiente |
-| API con FastAPI (`/health`, `/predict`) | ⏳ Pendiente |
-| Docker + GitHub Actions (CI) | ⏳ Pendiente |
-| Despliegue | ⏳ Pendiente |
+Este repositorio corresponde al avance parcial. Por ahora tiene:
 
-## Modelo baseline
+- `notebooks/01_baseline.ipynb`: entrenamiento del modelo base y sus métricas.
+- `baseline_metrics.json`: las métricas del modelo base (accuracy, F1, tamaño, latencia en CPU y RAM).
+- `requirements.txt`: librerías necesarias.
 
-- **Modelo:** MobileNetV2 preentrenada con ImageNet (transfer learning, capas congeladas).
-- **Dataset:** [`tf_flowers`](https://www.tensorflow.org/datasets/catalog/tf_flowers), 3.670 imágenes en 5 clases, dividido 70/15/15 con semilla 42.
-- **Métricas:** ver `baseline_metrics.json` (accuracy, F1 macro, tamaño, latencia p50/p95 en CPU, throughput y RAM).
+Para la entrega final faltan la optimización del modelo (TensorFlow Lite), la API con FastAPI, el Dockerfile, las pruebas y el pipeline de GitHub Actions.
 
-### Cómo reproducirlo
+## Modelo base
+
+Usé transfer learning con MobileNetV2 (capas congeladas) sobre el dataset `tf_flowers` de TensorFlow, que tiene 3.670 fotos. Separé los datos en 70% entrenamiento, 15% validación y 15% prueba, con semilla 42.
+
+## Cómo ejecutarlo
 
 1. Abrir `notebooks/01_baseline.ipynb` en Google Colab.
-2. Activar GPU: *Entorno de ejecución → Cambiar tipo de entorno → T4 GPU*.
-3. *Ejecutar todas*. El notebook descarga el dataset, entrena, evalúa y guarda las métricas.
+2. Cambiar el entorno a GPU T4.
+3. Ejecutar todas las celdas. El notebook descarga el dataset solo y al final guarda las métricas en `baseline_metrics.json`.
 
-## Estructura del repositorio
+## Uso de IA
 
-```
-├── notebooks/01_baseline.ipynb   # entrenamiento y métricas del baseline
-├── baseline_metrics.json         # métricas iniciales
-├── requirements.txt
-└── README.md
-```
-
-En la entrega final se agregarán `app/`, `tests/`, `scripts/`, `Dockerfile` y `.github/workflows/ci.yml`.
-
-## Uso de IA generativa
-
-Se utilizó Claude (Anthropic) como apoyo para estructurar el código y la documentación. Todo el código fue revisado, ejecutado y puede ser explicado por la autora.
+Usé Claude (Anthropic) como apoyo para el código y la documentación. Revisé y ejecuté todo el código.
