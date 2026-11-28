@@ -1,0 +1,13 @@
+{
+  "modelo": "MobileNetV2 (transfer learning, capas congeladas) - baseline",
+  "dataset": "tf_flowers (70/15/15, seed 42)",
+  "accuracy_test": 0.9018,
+  "f1_macro_test": 0.9018,
+  "tamano_mb": 9.26,
+  "latencia_p50_ms": 29.72,
+  "latencia_p95_ms": 35.39,
+  "throughput_pet_s": 33.7,
+  "ram_mb": 4183.0,
+  "hardware": "Google Colab CPU (2 núcleos, x86_64)",
+  "peticiones_medidas": 100
+}
