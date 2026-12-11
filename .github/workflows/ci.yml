@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    name: Lint + pruebas de la API + calidad del modelo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Pruebas unitarias de la API (/health y /predict)
+        run: pytest tests/test_api.py -v
+
+      - name: Prueba de calidad del modelo (accuracy >= umbral)
+        run: pytest tests/test_model_quality.py -v -s
+
+  docker:
+    name: Construir imagen Docker y probarla
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir imagen
+        run: docker build -t flores-api .
+
+      - name: Levantar el contenedor
+        run: docker run -d -p 8000:8000 --name api flores-api
+
+      - name: Esperar a que responda /health
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8000/health && exit 0
+            sleep 1
+          done
+          docker logs api
+          exit 1
+
+      - name: Probar /predict con una foto de demo
+        run: |
+          FOTO=$(ls demo/*.jpg | head -n 1)
+          curl -sf -F "archivo=@${FOTO};type=image/jpeg" http://localhost:8000/predict
+          echo
+          docker logs api
