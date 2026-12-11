@@ -1,0 +1,27 @@
+{
+  "original": {
+    "modelo": "model/flores_original.keras",
+    "peticiones": 100,
+    "latencia_p50_ms": 17.37,
+    "latencia_p95_ms": 33.99,
+    "throughput_pet_s": 52.5,
+    "arranque_frio_ms": 14093.4,
+    "ram_mb": 962.6,
+    "tamano_mb": 9.26,
+    "accuracy": 0.9109090909090909,
+    "f1": 0.9104276891215838
+  },
+  "optimizado": {
+    "modelo": "model/flores.tflite",
+    "peticiones": 100,
+    "latencia_p50_ms": 11.45,
+    "latencia_p95_ms": 41.83,
+    "throughput_pet_s": 57.3,
+    "arranque_frio_ms": 59.4,
+    "ram_mb": 51.8,
+    "tamano_mb": 2.42,
+    "accuracy": 0.9109090909090909,
+    "f1": 0.9108685824698416
+  },
+  "hardware": "Google Colab, CPU 2 núcleos (x86_64), 2 hilos de inferencia"
+}

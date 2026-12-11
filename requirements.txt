@@ -1,6 +1,7 @@
-tensorflow>=2.15
-tensorflow-datasets
-numpy
-matplotlib
-scikit-learn
-psutil
+# Dependencias del servicio (API + modelo TFLite) — Python 3.12
+fastapi==0.120.0
+uvicorn==0.38.0
+python-multipart==0.0.20
+pillow==12.0.0
+numpy==2.3.5
+ai-edge-litert==2.4.1
