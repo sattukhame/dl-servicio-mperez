@@ -1,6 +1,7 @@
 # Clasificador de flores: del modelo al servicio
 
 Proyecto para la evaluación "Del modelo al servicio" de Machine Learning (TIEL26), INACAP.
+
 Millaray Pérez López
 
 Servicio que recibe la foto de una flor y responde qué flor es: margarita, diente de león, rosa, girasol o tulipán. El caso es una florería de la Región de Coquimbo que quiere ordenar su inventario y su catálogo. El cliente pide que responda en menos de 300 ms por petición en un equipo modesto (solo CPU, máximo 4 GB de RAM).
