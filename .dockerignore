@@ -1,0 +1,9 @@
+.git
+.github
+notebooks
+tests
+demo
+logs
+*.keras
+*.ipynb
+__pycache__
