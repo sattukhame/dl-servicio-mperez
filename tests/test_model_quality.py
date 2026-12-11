@@ -6,7 +6,7 @@ import numpy as np
 
 from app.modelo import ClasificadorFlores
 
-UMBRAL_ACCURACY = 0.95  # criterio de aceptación del plan: accuracy >= 85 %
+UMBRAL_ACCURACY = 0.85  # criterio de aceptación del plan: accuracy >= 85 %
 DATOS = Path(__file__).resolve().parent / "data" / "val_small.npz"
 
 
