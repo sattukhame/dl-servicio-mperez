@@ -5,6 +5,7 @@ import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 
@@ -30,7 +31,10 @@ estado = {}
 async def ciclo_de_vida(app: FastAPI):
     inicio = time.perf_counter()
     estado["modelo"] = ClasificadorFlores()  # se carga una sola vez al iniciar
-    log.info("Modelo cargado en %.0f ms", (time.perf_counter() - inicio) * 1000)
+    # calentamiento: la primera inferencia es lenta (prepara el motor de CPU),
+    # así que se hace aquí y no en la primera petición del usuario
+    estado["modelo"].probabilidades(np.zeros((1, 160, 160, 3), dtype=np.float32))
+    log.info("Modelo cargado y calentado en %.0f ms", (time.perf_counter() - inicio) * 1000)
     yield
     estado.clear()
 
